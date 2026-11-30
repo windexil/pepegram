@@ -6,43 +6,45 @@
 <title>Электр тізбегі · 5-нұсқа</title>
 <style>
 :root{
-  --bg:#f6f6f7;--surface:#fff;--sunken:#fafafa;--border:#e4e4e7;--border-strong:#d4d4d8;
-  --text:#18181b;--muted:#6b6b73;--faint:#a1a1aa;--wire:#3f3f46;
-  --accent:#2563eb;--accent-soft:rgba(37,99,235,.08);--accent2:#d97706;
-  --danger:#dc2626;--radius:10px;--shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.03);
+  --bg:#f5f4ed;--surface:#faf9f5;--sunken:#f0eee6;--border:#e3e0d5;--border-strong:#cdc9bb;
+  --text:#141413;--muted:#6f6e69;--faint:#a8a59b;--wire:#3d3d3a;
+  --accent:#d97757;--accent-soft:rgba(217,119,87,.11);--accent2:#5b8cbd;--ok:#6f8a4e;
+  --danger:#bf4d43;--radius:8px;--shadow:none;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e0e10;--surface:#17171a;--sunken:#131316;--border:#27272a;--border-strong:#3a3a3f;
-  --text:#ececef;--muted:#9b9ba3;--faint:#62626a;--wire:#c9c9cf;
-  --accent:#5b8dff;--accent-soft:rgba(91,141,255,.12);--accent2:#f0a43a;
-  --danger:#f87171;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark;
+  --bg:#1f1e1d;--surface:#262624;--sunken:#2c2b28;--border:#3a3936;--border-strong:#4b4945;
+  --text:#f0eee6;--muted:#a3a097;--faint:#6b6964;--wire:#d6d3c8;
+  --accent:#d97757;--accent-soft:rgba(217,119,87,.15);--accent2:#7fa8d1;--ok:#93ad6f;
+  --danger:#e07a6e;--shadow:none;color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0e0e10;--surface:#17171a;--sunken:#131316;--border:#27272a;--border-strong:#3a3a3f;
-  --text:#ececef;--muted:#9b9ba3;--faint:#62626a;--wire:#c9c9cf;
-  --accent:#5b8dff;--accent-soft:rgba(91,141,255,.12);--accent2:#f0a43a;
-  --danger:#f87171;--shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark;
+  --bg:#1f1e1d;--surface:#262624;--sunken:#2c2b28;--border:#3a3936;--border-strong:#4b4945;
+  --text:#f0eee6;--muted:#a3a097;--faint:#6b6964;--wire:#d6d3c8;
+  --accent:#d97757;--accent-soft:rgba(217,119,87,.15);--accent2:#7fa8d1;--ok:#93ad6f;
+  --danger:#e07a6e;--shadow:none;color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{background:var(--bg);color:var(--text);font:13px/1.5 ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button,input{font:inherit;color:inherit}
 .app{max-width:1200px;margin:0 auto;padding:20px 24px 40px}
 
 /* Header */
 .top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.top h1{font-size:15px;font-weight:600;margin:0;letter-spacing:-.01em}
+.top h1{font-size:14px;font-weight:600;margin:0}
+.top h1 .mark{color:var(--accent);margin-right:8px}
 .top .sub{color:var(--muted);font-size:13px}
 .top .spacer{flex:1}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);background:var(--surface);border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
+.btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--border);background:var(--surface);border-radius:6px;cursor:pointer;font-size:12.5px;font-weight:500;transition:background .15s,border-color .15s,color .15s}
 .btn:hover{border-color:var(--border-strong)}
 .btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.el:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .btn.icon{width:32px;padding:0;justify-content:center}
 .btn[hidden]{display:none}
+kbd{font:inherit;font-size:11px;color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 4px;line-height:15px;background:var(--sunken)}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted);height:28px;padding:0 8px}
 .btn.ghost:hover{color:var(--text);background:var(--sunken)}
 .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .15s}
@@ -53,6 +55,7 @@ button,input{font:inherit;color:inherit}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
 .card-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border)}
 .card-h h2{font-size:13px;font-weight:600;margin:0}
+.card-h h2::before{content:"●";color:var(--accent);margin-right:8px;font-size:10px;vertical-align:1px}
 .card-h .note{color:var(--muted);font-size:12px}
 .main{display:flex;flex-direction:column;gap:16px;min-width:0}
 
@@ -86,9 +89,9 @@ button,input{font:inherit;color:inherit}
 
 /* Tabs */
 .tabs{display:flex;gap:2px;padding:6px 8px;border-bottom:1px solid var(--border);overflow-x:auto}
-.tab{border:0;background:transparent;padding:6px 10px;border-radius:6px;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.tab{border:0;background:transparent;padding:6px 10px;border-radius:5px 5px 0 0;font-size:12.5px;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .tab:hover{color:var(--text)}
-.tab[aria-selected="true"]{background:var(--sunken);color:var(--text);font-weight:500;box-shadow:inset 0 0 0 1px var(--border)}
+.tab[aria-selected="true"]{background:var(--sunken);color:var(--text);font-weight:500;box-shadow:inset 0 -2px 0 var(--accent)}
 .tabs .spacer{flex:1}
 .pane{padding:14px 16px 16px}
 .pane[hidden]{display:none}
@@ -96,7 +99,8 @@ button,input{font:inherit;color:inherit}
 /* Summary + table */
 .summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 14px}
 .summary div{min-width:0}
-.summary dt{color:var(--muted);font-size:12px}
+.summary dt{color:var(--muted);font-size:11.5px}
+.summary dt::before{content:"⎿ ";color:var(--faint)}
 .summary dd{margin:2px 0 0;font-size:14px;font-weight:500;white-space:nowrap}
 .summary dd small{color:var(--muted);font-weight:400;font-size:12px}
 .tw{overflow-x:auto}
@@ -108,6 +112,8 @@ tbody tr{cursor:pointer;transition:background .12s}
 tbody tr:hover{background:var(--sunken)}
 tbody tr.sel{background:var(--accent-soft)}
 tbody tr.sel td:first-child{color:var(--accent);font-weight:600}
+tbody td:first-child::before{content:"❯";margin-right:6px;color:var(--accent);opacity:0}
+tbody tr.sel td:first-child::before{opacity:1}
 tbody tr:last-child td{border-bottom:0}
 td .tag{color:var(--muted);font-size:12px;margin-left:6px}
 
@@ -136,13 +142,16 @@ td .tag{color:var(--muted);font-size:12px;margin-left:6px}
 .side{position:sticky;top:16px}
 .group{padding:10px 16px 12px;border-bottom:1px solid var(--border)}
 .group:last-child{border-bottom:0}
-.gt{color:var(--muted);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin:2px 0 6px}
-.row{display:grid;grid-template-columns:44px 1fr 34px;align-items:center;gap:8px;padding:3px 6px;margin:0 -6px;border-radius:6px;transition:background .12s}
+.gt{color:var(--faint);font-size:11.5px;margin:2px 0 6px}
+.gt::before{content:"── "}
+.row{display:grid;grid-template-columns:52px 1fr 34px;align-items:center;gap:8px;padding:3px 6px;margin:0 -6px;border-radius:6px;transition:background .12s}
 .row.sel{background:var(--accent-soft)}
 .row label{font-weight:500;cursor:pointer}
 .row.sel label{color:var(--accent)}
+.row label::before{content:"❯";margin-right:6px;color:var(--accent);opacity:0}
+.row.sel label::before{opacity:1}
 .row .u{color:var(--muted);font-size:12px}
-.row input{width:100%;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--sunken);text-align:right;transition:border-color .15s}
+.row input{width:100%;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:5px;background:var(--sunken);text-align:right;transition:border-color .15s}
 .row input:hover{border-color:var(--border-strong)}
 .row input:focus{border-color:var(--accent);background:var(--surface);outline:none}
 .row input.bad{border-color:var(--danger)}
@@ -150,11 +159,20 @@ td .tag{color:var(--muted);font-size:12px;margin-left:6px}
 .row.off input{cursor:not-allowed}
 .info{padding:12px 16px 14px;border-top:1px solid var(--border)}
 .info h3{font-size:13px;font-weight:600;margin:0 0 4px}
+.info h3::before{content:"●";color:var(--accent);margin-right:8px;font-size:10px;vertical-align:1px}
+.info .body{padding-left:18px;position:relative}
+.info .body::before{content:"⎿";position:absolute;left:2px;top:0;color:var(--faint)}
 .info p{margin:0 0 8px;color:var(--muted);font-size:12.5px}
 .info dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13px}
 .info dt{color:var(--muted)}
 .info dd{margin:0;text-align:right}
-.side-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-top:1px solid var(--border)}
+.side-foot{display:flex;justify-content:flex-end;align-items:center;padding:8px 10px;border-top:1px solid var(--border)}
+.statusbar{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;padding:8px 2px 0;border-top:1px dashed var(--border-strong);color:var(--muted);font-size:12px}
+.statusbar .st::before{content:"●";margin-right:6px;color:var(--ok)}
+.statusbar .st.mod::before{color:var(--accent)}
+.statusbar .st.err::before{color:var(--danger)}
+.statusbar .sp{flex:1}
+.statusbar .k{display:inline-flex;gap:6px;align-items:center}
 
 @media (max-width:900px){
   .layout{grid-template-columns:1fr}
@@ -162,6 +180,7 @@ td .tag{color:var(--muted);font-size:12px;margin-left:6px}
   .summary{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:560px){
+  .statusbar .k,.btn kbd{display:none}
   .app{padding:14px 16px 32px}
   .top .sub{display:none}
   .summary{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -181,10 +200,10 @@ td .tag{color:var(--muted);font-size:12px;margin-left:6px}
 <div class="app">
 
 <header class="top">
-  <h1>Электр тізбегі · 5-нұсқа</h1>
+  <h1><span class="mark" aria-hidden="true">✻</span>Электр тізбегі · 5-нұсқа</h1>
   <span class="sub">5-сұлба · 2.1-кесте · айнымалы ток</span>
   <span class="spacer"></span>
-  <button class="btn" id="flowBtn" aria-pressed="false" title="Ток бағытын көрсету"><span class="dot"></span><span class="txt">Ток ағыны</span></button>
+  <button class="btn" id="flowBtn" aria-pressed="false" title="Ток бағытын көрсету"><span class="dot"></span><span class="txt">Ток ағыны</span><kbd>t</kbd></button>
   <button class="btn icon" id="themeBtn" title="Тақырыпты ауыстыру" aria-label="Тақырыпты ауыстыру">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11a5.5 5.5 0 0 0 0-11z" fill="currentColor" stroke="none"/></svg>
   </button>
@@ -327,11 +346,18 @@ td .tag{color:var(--muted);font-size:12px;margin-left:6px}
   <div id="params"></div>
   <div class="info" id="info"></div>
   <div class="side-foot">
-    <span class="muted" id="status">2.1-кесте мәндері</span>
     <button class="btn ghost" id="resetBtn">Қалпына келтіру</button>
   </div>
 </aside>
 </div>
+<footer class="statusbar">
+  <span class="st" id="status">2.1-кесте мәндері</span>
+  <span id="stLine"></span>
+  <span class="sp"></span>
+  <span class="k"><kbd>t</kbd>ток</span>
+  <span class="k"><kbd>1</kbd>–<kbd>4</kbd>қойынды</span>
+  <span class="k"><kbd>esc</kbd>өрістен шығу</span>
+</footer>
 </div>
 
 <script>
@@ -468,7 +494,7 @@ function info(){
     dl=`<dt>${xl}</dt><dd>${nf(Math.abs(X))} Ом</dd><dt>I</dt><dd>${nf(abs(I),3)} А ∠${ang(arg(I))}</dd><dt>U</dt><dd>${nf(abs(V))} В ∠${ang(arg(V))}</dd>`;
     if(sel[0]==='R')dl+=`<dt>P</dt><dd>${nf(abs(I)**2*p[sel],1)} Вт</dd>`;
   }
-  $('info').innerHTML=`<h3>${e.name} · ${e.kind}</h3><p>${e.desc}</p><dl>${dl}</dl>`;
+  $('info').innerHTML=`<h3>${e.name} · ${e.kind}</h3><div class="body"><p>${e.desc}</p><dl>${dl}</dl></div>`;
 }
 
 /* ---------- oscilloscope ---------- */
@@ -597,11 +623,20 @@ $('themeBtn').onclick=()=>{
 };
 try{const t=localStorage.getItem('circuit-theme');if(t)document.documentElement.dataset.theme=t}catch{}
 
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.matches('input')){if(e.key==='Escape')e.target.blur();return}
+  if(e.key==='t'||e.key==='е'){$('flowBtn').click();e.preventDefault()}
+  else if(e.key>='1'&&e.key<='4'){tabs[+e.key-1].click();e.preventDefault()}
+});
+
 function update(){
   R=solve();
   const ok=[R.Z,R.I.I1,R.I.I2,R.I.I3].every(z=>isFinite(z.r)&&isFinite(z.i));
   const changed=Object.keys(DEF).some(k=>p[k]!==DEF[k]);
-  $('status').textContent=!ok?'Есептеу мүмкін емес':changed?'Өзгертілген мәндер':'2.1-кесте мәндері';
+  $('status').textContent=!ok?'есептеу мүмкін емес':changed?'өзгертілген мәндер':'2.1-кесте мәндері';
+  $('status').className='st'+(!ok?' err':changed?' mod':'');
+  $('stLine').textContent=ok?`Z = ${nf(abs(R.Z))} Ом · I₁ = ${nf(abs(R.I.I1),3)} А · cos φ = ${nf(Math.cos(arg(R.Z)*Math.PI/180),3)}`:'';
   schemLabels();results();info();scope();phasor();
 }
 
