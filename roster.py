@@ -38,11 +38,11 @@ with open(fname, encoding='utf-8') as fh:
     json_data = json.load(fh)
 
 for entry in json_data:
-    title = entry[0]
-    name = entry[1]
+    name = entry[0]
+    title = entry[1]
     role = entry[2]
 
-    print((title, name, role))
+    print((name, title, role))
 
     cur.execute('INSERT OR IGNORE INTO User (name) VALUES (?)', (name,))
     cur.execute('SELECT id FROM User WHERE name = ?', (name,))
